@@ -2,8 +2,12 @@ import Button from "../atoms/Button";
 
 export default function SegmentedControl({ value, options, onChange, label, disabled = false }) {
     return (
-        <div role="group" aria-label={label} className="ds-segments">
-            {options.map(option => (
+        <div
+            role="group"
+            aria-label={label}
+            className="ds-segments"
+        >
+            {options.map((option) => (
                 <Button
                     key={option.value}
                     variant="ghost"

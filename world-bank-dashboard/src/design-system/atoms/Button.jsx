@@ -1,4 +1,3 @@
-/** Native button props are forwarded. Use `as` for an anchor or router link. */
 export default function Button({
     as: Component = "button",
     variant = "secondary",
@@ -14,11 +13,16 @@ export default function Button({
         <Component
             {...(isButton ? { type, disabled } : {})}
             {...props}
-            {...(!isButton && disabled ? {
-                "aria-disabled": true,
-                tabIndex: -1,
-                onClick: event => { event.preventDefault(); event.stopPropagation(); },
-            } : {})}
+            {...(!isButton && disabled
+                ? {
+                      "aria-disabled": true,
+                      tabIndex: -1,
+                      onClick: (event) => {
+                          event.preventDefault();
+                          event.stopPropagation();
+                      },
+                  }
+                : {})}
             data-variant={variant}
             data-size={size}
             data-selected={selected}

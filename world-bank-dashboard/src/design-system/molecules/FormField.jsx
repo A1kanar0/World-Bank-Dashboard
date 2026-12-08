@@ -5,7 +5,9 @@ export default function FormField({ label, children, error, className = "" }) {
     const generatedId = useId();
     const id = children.props.id || generatedId;
     const errorId = `${id}-error`;
-    const describedBy = [children.props["aria-describedby"], error && errorId].filter(Boolean).join(" ");
+    const describedBy = [children.props["aria-describedby"], error && errorId]
+        .filter(Boolean)
+        .join(" ");
 
     return (
         <div className={`ds-field ${className}`}>
